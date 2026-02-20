@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{
+margin:0;
+font-family:'Noto Serif Bengali', serif;
+background:#f5e6d3;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+#password-screen{
+position:absolute;
+width:100%;
+height:100%;
+background:#8b0000;
+color:white;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+input{
+padding:10px;
+border:none;
+border-radius:5px;
+margin-top:10px;
+}
+
+button{
+padding:10px 20px;
+margin-top:10px;
+background:#fff;
+color:#8b0000;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+.book{
+width:90%;
+max-width:400px;
+height:550px;
+perspective:1000px;
+display:none;
+}
+
+.page{
+width:100%;
+height:100%;
+position:absolute;
+background:#fff8ec;
+border:4px solid #b22222;
+border-radius:10px;
+box-shadow:0 0 20px rgba(0,0,0,0.3);
+padding:20px;
+box-sizing:border-box;
+backface-visibility:hidden;
+transition:transform 1s;
+overflow:auto;
+}
+
+.page h2{
+text-align:center;
+color:#b22222;
+}
+
+.page1{z-index:3;}
+.page2{z-index:2; transform:rotateY(180deg);}
+.page3{z-index:1; transform:rotateY(180deg);}
+
+.flipped{transform:rotateY(180deg);}
+
+.next-btn{
+position:absolute;
+bottom:10px;
+right:10px;
+background:#b22222;
+color:white;
+padding:5px 10px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div id="password-screen">
+<h2>নিমন্ত্রণ পত্র</h2>
+<p>পাসওয়ার্ড লিখুন</p>
+<input type="password" id="password">
+<button onclick="checkPassword()">প্রবেশ</button>
+</div>
+
+<div class="book" id="book">
+
+<div class="page page1" id="p1">
+<h2>শুভ বিবাহ</h2>
+<p style="text-align:center;">
+যদিদং হৃদয়ং মম<br>
+তদিদং হৃদয়ং তব
+</p>
+<p style="text-align:center;margin-top:50px;">
+আপনাদের স্নেহ ও আশীর্বাদ প্রার্থনা করি।
+</p>
+<button class="next-btn" onclick="nextPage()">পরবর্তী</button>
+</div>
+
+<div class="page page2" id="p2">
+<h2>বিবাহ অনুষ্ঠান</h2>
+<p>
+২৪ শে ফাল্গুন ১৪৩২ (৯ ই মার্চ ২০২৬) সোমবার<br><br>
+স্থান: আপনার ভেন্যু নাম<br>
+সময়: সন্ধ্যা ৬টা
+</p>
+<button class="next-btn" onclick="nextPage2()">পরবর্তী</button>
+</div>
+
+<div class="page page3" id="p3">
+<h2>সাদর নিমন্ত্রণ</h2>
+<p>
+আপনার উপস্থিতি আমাদের আনন্দকে পূর্ণতা দেবে।<br><br>
+ধন্যবাদান্তে,<br>
+বর ও কনে পরিবার
+</p>
+</div>
+
+</div>
+
+<script>
+function checkPassword(){
+var pass = document.getElementById("password").value;
+if(pass === "1234"){
+document.getElementById("password-screen").style.display="none";
+document.getElementById("book").style.display="block";
+}else{
+alert("ভুল পাসওয়ার্ড");
+}
+}
+
+function nextPage(){
+document.getElementById("p1").classList.add("flipped");
+}
+
+function nextPage2(){
+document.getElementById("p2").classList.add("flipped");
+}
+</script>
+
+</body>
+</html>
